@@ -1,0 +1,10 @@
+---
+deployment:
+  tasks:
+    # Pasta raiz do subdomínio mapa.innovaia.tech no cPanel.
+    # Confira em cPanel > Domínios e ajuste se for diferente (ex.: public_html/mapa).
+    - export DEPLOYPATH=$HOME/mapa.innovaia.tech/
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp index.html $DEPLOYPATH
+    - /bin/cp logo-dark.png $DEPLOYPATH
+    - /bin/cp .htaccess $DEPLOYPATH

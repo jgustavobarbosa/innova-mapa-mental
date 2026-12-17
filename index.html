@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa mental InnovaIA</title>
+<meta name="claude:search" content="Mapa mental interativo da InnovaIA, hub de engenharia, dados e inteligência artificial. Mostra os produtos Innova.IA powered by Ray.ia, parcerias estratégicas, captações e projetos em um organograma navegável, com mapa de produtos filtrável. Visual em preto, branco e azul, no estilo de um mind map corporativo.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#05080D);--ink:light-dark(#05080D,#F4F7FA);--mut:light-dark(#56606b,#A3ADB8);--soft:light-dark(#F4F7FA,#0c121b);--line:light-dark(#dde3ea,#1c2633);--blk:#05080D;--blue:#009ACD;--hl:light-dark(#007aa3,#33b5e0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DejaVu Sans",Verdana,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.1;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:10px}h3{font-size:19px}
+.band{padding-block:clamp(32px,5vw,68px);padding-inline:max(5vw,16px)}
+.w{max-width:1240px;margin-inline:auto}
+.lead{color:var(--mut);max-width:70ch;margin:0 0 26px;font-size:16px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+nav{position:sticky;top:0;z-index:20;background:var(--blk);color:#F4F7FA;border-bottom:1px solid #1c2633}
+nav .w{display:flex;align-items:center;gap:18px;padding:8px max(5vw,16px);max-width:none}
+nav img{height:36px;width:auto;display:block}
+nav .scroll{display:flex;gap:4px;flex:1}
+nav .scroll a{color:#A3ADB8;text-decoration:none;font-size:14px;padding:10px;white-space:nowrap;border-radius:6px}
+nav .scroll a:hover{color:#fff;background:#121a25}
+nav .site{color:#fff;background:var(--blue);text-decoration:none;font-weight:700;font-size:14px;padding:10px 14px;border-radius:8px;white-space:nowrap}
+
+#topo{background:var(--blk);color:#F4F7FA;padding-bottom:10px}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero img{width:100%;max-width:520px;height:auto;display:block}
+.hero h1{font-size:clamp(30px,4.4vw,48px);color:#fff}
+.hero h1 span{color:var(--blue)}
+.hero p{color:#A3ADB8;max-width:62ch;margin:14px 0 0;font-size:16px}
+.pw{display:inline-block;margin-top:18px;border:1px solid #1c2633;border-radius:8px;padding:8px 12px;font-size:14px;color:#F4F7FA}
+.pw b{color:var(--blue)}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+
+#mapa{background:var(--blk);color:#F4F7FA;padding-top:24px}
+.mm-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.mm-bar h2{color:#fff;font-size:clamp(22px,2.8vw,30px);margin:0 auto 0 0}
+.btn{background:#121a25;color:#F4F7FA;border:1px solid #26323f;border-radius:8px;padding:0 14px;min-height:44px;font-size:14px}
+.btn:hover{border-color:var(--blue)}
+#mm{width:100%;height:600px;display:block;background:#080d14;border:1px solid #1c2633;border-radius:14px;touch-action:none}
+#mm text{font:500 13px "DejaVu Sans",Verdana,sans-serif;fill:#F4F7FA;paint-order:stroke;stroke:#080d14;stroke-width:4px;stroke-linejoin:round;cursor:pointer}
+#mm .t0{font-weight:700;font-size:22px}
+#mm .t1{font-weight:700;font-size:15px}
+#mm .lk{fill:none;stroke-opacity:.55;stroke-width:1.6}
+#mm circle{cursor:pointer;stroke-width:2}
+#mmInfo{margin-top:12px;min-height:52px;color:#A3ADB8;font-size:15px;max-width:90ch}
+#mmInfo b{color:#fff}
+
+#produtos{background:var(--bg)}
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
+.flt label{font-size:14px;color:var(--mut);margin-right:4px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:0 14px;min-height:40px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+#q{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--bg);color:var(--ink);width:min(340px,100%)}
+.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px;margin-top:18px}
+.lane{background:var(--soft);border-radius:14px;padding:14px}
+.lane h3{font-size:17px;margin-bottom:4px}
+.lane p{font-size:13px;color:var(--mut);margin:0 0 10px}
+.card{display:block;width:100%;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin-bottom:8px;transition:opacity .2s,border-color .2s}
+.card:hover{border-color:var(--blue)}
+.card b{display:block;font-size:14px}
+.card small{display:block;color:var(--mut);font-size:13px;line-height:1.4;margin-top:3px}
+.card .tg{display:inline-block;font-size:12px;font-weight:700;color:var(--hl);margin-top:6px}
+.card.off{opacity:.22}
+#cnt{font-size:14px;color:var(--mut)}
+
+#parcerias{background:var(--soft)}
+.pc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:14px}
+.pc article{background:var(--bg);border-radius:14px;padding:20px;border:1px solid var(--line)}
+.pc article.k{background:var(--blk);color:#F4F7FA;border-color:var(--blk)}
+.pc em{font-style:normal;font-size:13px;font-weight:700;color:var(--hl)}
+.pc article.k em{color:var(--blue)}
+.pc h3{font-size:22px;margin:4px 0 8px}
+.pc p{margin:0;font-size:15px;color:var(--mut)}
+.pc article.k p{color:#A3ADB8}
+
+#captacoes{background:var(--bg)}
+.cap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px}
+.fd{border-radius:14px;padding:20px;background:var(--blk);color:#F4F7FA}
+.fd h3{color:#fff;margin-bottom:8px}
+.fd ul{margin:0;padding-left:18px;color:#A3ADB8;font-size:15px}.fd li{margin:4px 0}
+.emp{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.emp span{font-size:14px;color:var(--mut);margin-right:6px}
+.emp b{border:2px solid var(--blue);border-radius:10px;padding:8px 16px;font-size:16px}
+
+#projetos{background:var(--soft)}
+.pj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px}
+.pj article{background:var(--bg);border-radius:14px;padding:22px;border-top:4px solid var(--blue)}
+.pj h3{font-size:26px;margin-bottom:4px}
+.pj em{font-style:normal;font-size:14px;font-weight:700;color:var(--hl)}
+.pj p{margin:10px 0 0;font-size:15px;color:var(--mut)}
+.pj ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+
+footer{background:var(--blk);color:#A3ADB8;font-size:15px}
+footer .w{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center}
+footer img{height:34px;width:auto}
+footer a{color:#fff}
+
+#dr{position:fixed;top:0;right:0;height:100%;width:min(460px,100%);background:var(--bg);color:var(--ink);z-index:50;box-shadow:-12px 0 40px rgba(0,0,0,.35);transform:translateX(105%);transition:transform .25s;overflow-y:auto;padding:22px 22px 40px}
+#dr.on{transform:none}
+#drX{float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:22px;line-height:1}
+#dr h3{font-size:24px;margin:6px 0 2px;padding-right:50px}
+#dr .pby{font-size:13px;color:var(--mut)}
+#dr .sg{color:var(--hl);font-weight:700;font-size:13px}
+#dr h4{margin:18px 0 6px;font-size:13px;color:var(--mut);font-weight:700}
+#dr p{margin:0;font-size:15px}
+#dr ul{margin:0;padding-left:18px;font-size:15px}#dr li{margin:3px 0}
+#dr .pb{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#dr .pb span{font-size:13px;background:var(--soft);border-radius:999px;padding:3px 10px}
+#dr .ref{font-size:13px;color:var(--mut);margin-top:16px}
+#sh{position:fixed;inset:0;background:rgba(5,8,13,.5);z-index:40;display:none}
+#sh.on{display:block}
+</style>
+</head>
+<body>
+
+<nav><div class="w"><a href="#topo"><img src="logo-dark.png" alt="InnovaIA"></a><div class="scroll">
+<a href="#mapa">Mapa mental</a><a href="#produtos">Produtos</a><a href="#parcerias">Parcerias</a><a href="#captacoes">Captações</a><a href="#projetos">Projetos</a></div>
+<a class="site" href="https://innovaia.tech">innovaia.tech</a></div></nav>
+
+<header id="topo" class="band"><div class="w"><div class="hero">
+<div>
+<h1>InnovaIA: engenharia, dados e IA <span>para problemas complexos</span></h1>
+<p>Hub de engenharia e inovação tecnológica. A InnovaIA é parceira estratégica da Ray.IA: vende seus produtos, desenvolve contratos e evolui seus artefatos. Hubs, artefatos, patentes, tecnologias e contratos da Ray.IA fazem parte da atuação da InnovaIA.</p>
+<div class="pw">Produtos <b>Innova.IA</b> · powered by <b>Ray.ia</b></div>
+</div>
+<div><img src="logo-dark.png" alt="Logo InnovaIA"></div>
+</div></div></header>
+
+<section id="mapa" class="band"><div class="w">
+<div class="mm-bar"><h2>Mapa mental da InnovaIA</h2>
+<button class="btn" id="bExp">Expandir tudo</button><button class="btn" id="bCol">Recolher</button><button class="btn" id="bFit">Centralizar</button></div>
+<svg id="mm" role="img" aria-label="Mapa mental da InnovaIA"></svg>
+<div id="mmInfo">Clique num ramo para abrir ou fechar. Clique num produto para ver o detalhe. Arraste para mover e use a roda do mouse ou o gesto de pinça para aproximar.</div>
+</div></section>
+
+<section id="produtos" class="band"><div class="w">
+<h2>Produtos Innova.IA, powered by Ray.ia</h2>
+<p class="lead">Todo o portfólio da Ray.IA, oferecido pela InnovaIA. São 24 soluções sobre uma base comum de identidade do caso, documentos, prazos e trilha de auditoria. Filtre por público ou busque um tema e abra cada produto para ver desafio, capacidades, uso da IA e indicadores.</p>
+<div class="flt" id="fP"><label>Público</label></div>
+<div class="flt"><input id="q" type="search" placeholder="Buscar: oncologia, CMED, leitos, sangue..." aria-label="Buscar produto"><span id="cnt"></span></div>
+<div class="lanes" id="lanes"></div>
+</div></section>
+
+<section id="parcerias" class="band"><div class="w">
+<h2>Parcerias</h2>
+<p class="lead">Rede institucional, hospitalar e científica que leva os produtos da InnovaIA ao setor público e à pesquisa.</p>
+<div class="pc" id="pc"></div>
+</div></section>
+
+<section id="captacoes" class="band"><div class="w">
+<h2>Captações</h2>
+<p class="lead">As linhas de captação da Ray.IA valem para a InnovaIA, que pode disputar editais e crédito não reembolsável junto com as empresas parceiras.</p>
+<div class="cap">
+<div class="fd"><h3>Editais públicos</h3><ul>
+<li>Contrato Público para Solução Inovadora, CPSI (LC 182/2021)</li>
+<li>Chamamentos do InovaSUS Digital, Ministério da Saúde</li>
+<li>Encomendas tecnológicas e chamadas Finep e CNPq</li>
+<li>Projetos com ICT</li></ul></div>
+<div class="fd"><h3>Crédito não reembolsável</h3><ul>
+<li>Subvenção econômica Finep</li>
+<li>FAPESP PIPE e FAPEMIG</li>
+<li>Embrapii, com unidades credenciadas</li>
+<li>Programa de inovação do Banco da Amazônia / SUDAM, em tratativa</li></ul></div>
+</div>
+<div class="emp"><span>Empresas parceiras nas captações</span><b>Ray.IA</b><b>Biotech</b></div>
+</div></section>
+
+<section id="projetos" class="band"><div class="w">
+<h2>Projetos</h2>
+<p class="lead">Projetos de hemoterapia digital desenvolvidos em parceria com a ECO.IA.</p>
+<div class="pj">
+<article><h3>HemoDigital</h3><em>Em parceria com a ECO.IA</em><p>Digitaliza a gestão hemoterápica, do doador ao estoque.</p>
+<ul><li>Ciclo veia a veia: doação, produção, fracionamento, transfusão e descarte</li><li>Estoque em tempo real por hemocomponente, tipo e validade</li><li>Hemovigilância e campanhas segmentadas</li></ul></article>
+<article><h3>HemoFluxo</h3><em>Em parceria com a ECO.IA</em><p>Rastreia e otimiza a logística de hemocomponentes.</p>
+<ul><li>Rastreabilidade de hemocomponentes e insumos sensíveis</li><li>Integração logística entre hemocentros, hospitais e agências</li><li>Remanejamento e regulação em rede</li></ul></article>
+</div>
+</div></section>
+
+<footer class="band"><div class="w">
+<img src="logo-dark.png" alt="InnovaIA">
+<span>Intelligence built with context.</span>
+<a href="https://innovaia.tech">www.innovaia.tech</a>
+<span>direcaoexecutiva@innovaia.tech</span>
+</div></footer>
+
+<div id="sh"></div>
+<aside id="dr" aria-hidden="true" aria-labelledby="drT"><button id="drX" aria-label="Fechar">×</button><div id="drB"></div></aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+{
+const PUB={h:'Hospitais',e:'Estados',m:'Municípios',o:'Privado: operadoras e cadeia',j:'Judiciário e NatJus'};
+const EIXO={A:['Judicialização e alto custo','O caso do medicamento de alto custo do mandado ao desfecho.'],B:['Compra e preço','Referência de preço, competição e orçamento regulado.'],C:['Hospital e alta complexidade','Leitos, hemoterapia, auditoria e cuidado domiciliar.'],D:['Cuidado, acesso e cidadão','Regulação de filas, cuidado longitudinal e porta digital.'],E:['Dados, IA e vigilância','Fundação de dados, predição, sala de situação e território.']};
+const S=[
+{id:'jud',n:'Judicialização',s:'RDAJS',e:'A',p:'hemoj',t:'Judicialização governada por evidência, prazo e continuidade.',d:'Processos dispersos, liminares urgentes, compras emergenciais e baixa integração clínico-financeira elevam risco e custo.',f:['Captura e triagem em portais, CNJ e protocolos: objeto, prazo, obrigação e responsável','Evidência com fonte: NAT-JUS, PCDT, Anvisa e literatura, com revisão humana','Cumprimento integrado: processo, compra, estoque dedicado, entrega e cessação','Inteligência econômica por tratamento, medicamento, juízo e processo','Alertas regressivos de prazo, dupla checagem e bloqueio SUS × Justiça'],ia:'Extrai objeto, prazo, medicamento e obrigação dos autos, cruza evidências autorizadas e estima o impacto do tratamento para a revisão técnica e jurídica.',k:'Prazos vencidos · tempo de triagem · custo por objeto · compras emergenciais · cumprimento'},
+{id:'judje',n:'Publicações JUDJe',s:'Jud',e:'A',p:'hemoj',t:'Diários e movimentações processuais capturados todos os dias.',d:'A informação judicial chega tarde e espalhada por dezenas de diários e sistemas.',f:['Captura diária de publicações e movimentações','Panorama do gestor por tribunal, UF, ente réu e princípio ativo','Cartão de defesa com contatos oficiais do réu','Preço de referência CMED/PMVG por apresentação','Base de princípios ativos para identificar o medicamento','Alertas diários no canal do cliente e acesso por API'],ia:'Classifica cada publicação, identifica o princípio ativo e organiza a fila por prazo, declarando o que ainda não foi medido.',k:'Cobertura da captura · tempo da publicação ao alerta · casos com defesa identificada'},
+{id:'cont',n:'Gestão do contencioso',s:'Carteira',e:'A',p:'emoj',t:'Carteira de processos e transparência.',d:'Procuradorias e jurídicos não têm visão consolidada de risco, custo e prazos da carteira de saúde.',f:['Carteira por objeto, juízo, prescritor e valor','Identificação de casos para fixação equitativa de honorários','Relatórios para procuradoria, auditoria e prestação de contas','Transparência para TCE, CGE e sociedade'],ia:'Agrupa processos semelhantes e aponta reincidência por objeto, prescritor e juízo.',k:'Valor em carteira · reincidência · custo processual'},
+{id:'rcpj',n:'RCPJ',s:'Regulação do paciente judicializado',e:'A',p:'hemo',t:'Acompanhar o paciente depois da liminar.',d:'Depois da decisão, ninguém acompanha adesão, evolução clínica e continuidade; surgem duplicidades e desperdício.',f:['Registro integrado das providências administrativas e judiciais','Acompanhamento da adesão ao tratamento e do risco de complicações','Controle de duplicidades e continuidade do atendimento','Indicadores de judicializações evitáveis','Painel RCPJ com métricas clínicas e econômicas'],ia:'Sinaliza pacientes com risco de não adesão ou agravamento e casos que poderiam ser resolvidos na via administrativa.',k:'Adesão · continuidade · compras duplicadas · demandas evitáveis'},
+{id:'farm',n:'Farmácia de alto custo',s:'RAFCS',e:'A',p:'hemo',t:'Medicamento certo, no tempo certo e com rastreabilidade.',d:'Estoques desconectados, perdas por validade, compras reativas e dispensação sem contexto elevam custos e riscos.',f:['Estoque em rede: lote, validade, devolução e remanejamento','Dispensação 360: valida receita e bloqueia duplicidade entre unidades','Demanda e compras: consumo médio, estoque mínimo e gatilhos de reposição','Segurança do paciente: interações, lote retido, farmacovigilância e adesão','Alto custo e judicialização, protocolos digitais, alertas Anvisa'],ia:'Projeta o consumo por unidade, identifica risco de vencimento ou ruptura e recomenda compra ou remanejamento para aprovação do gestor.',k:'Ruptura · perdas por validade · acurácia da previsão · tempo de autorização · preço médio · adesão'},
+{id:'fvirt',n:'Farmácia virtual de alto custo',s:'Em P&D',e:'A',p:'heo',pd:1,t:'Dispensação de alto custo sem balcão físico.',d:'O paciente de alto custo percorre vários pontos para receber o medicamento.',f:['Solicitação, validação e entrega rastreadas','Integração com estoque, compra e processo judicial','Acompanhamento de adesão e renovação'],ia:'Prioriza entregas por risco clínico e prazo judicial.',k:'Tempo até a entrega · faltas · adesão'},
+{id:'peric',n:'Perícia judicial em saúde',s:'Em P&D',e:'A',p:'jeo',pd:1,t:'Apoio técnico padronizado a perícias e câmaras técnicas.',d:'Pareceres heterogêneos e demorados dificultam decisões consistentes.',f:['Roteiro de quesitos por tecnologia','Evidência citada com trecho e fonte','Nota explicável com pendências'],ia:'Monta rascunho de parecer com a evidência aplicável; o perito valida e assina.',k:'Tempo de parecer · completude · padronização'},
+{id:'cot',n:'Cotação',s:'Inteligência de preços',e:'B',p:'hemo',t:'Orçamentos comparáveis com referência regulatória.',d:'Preço pago sem comparação real com o mercado e com o teto regulatório.',f:['Compara o preço pago com compras públicas, privadas, distribuidores e importações admissíveis','Ajusta unidade, apresentação, tributos, frete e condições','Banco de Preços em Saúde, CMED e PMVG','Histórico de preços e previsão de demanda'],ia:'Normaliza apresentações e aponta diferenças a investigar em compras comparáveis.',k:'Diferença de preço · comparabilidade · tempo de cotação'},
+{id:'lei',n:'Leilão',s:'Disputa reversa',e:'B',p:'hemo',t:'Competição eletrônica com validação de lances.',d:'Compras emergenciais de medicamentos judicializados pagam caro e documentam pouco.',f:['Disputa reversa e negociação competitiva','Fornecedores habilitados, qualidade e prazo','Inteligência para formação de preço e validação de lances','Documentação completa da compra'],ia:'Sugere preço de referência e detecta lances fora do padrão.',k:'Economia sobre referência · prazo de entrega · fornecedores habilitados'},
+{id:'orc',n:'Orçamentos inteligentes',s:'CMED',e:'B',p:'emoj',t:'Estimativas alinhadas à regulação.',d:'Custos de tratamento estimados sem parâmetro regulatório nem histórico.',f:['Estimativas com parâmetros CMED','Análise de deferimento','Documentos de apoio jurídico e financeiro'],ia:'Estima o custo do tratamento a partir de posologia, duração e preço regulado.',k:'Erro da estimativa · tempo de elaboração'},
+{id:'chb',n:'Core Health Brain',s:'Regulação de leitos',e:'C',p:'he',t:'Regulação inteligente de leitos e linhas de cuidado.',d:'Filas manuais por ordem de chegada, altas imprevisíveis e protocolos difíceis de verificar.',f:['Matching clínico preditivo de leitos','Regulação 2.0: critério clínico em vez de cronológico','Alertas de oncologia e da Lei dos 60 dias','Previsão de altas em 24 e 48 horas','Painel da rede hospitalar: giro, ocupação, permanência e filas','Monitoramento de protocolos por NLP em laudos e prescrições'],ia:'Cruza gravidade, capacidade e histórico de desfechos para recomendar o leito e antecipar altas.',k:'Ocupação · permanência · tempo em fila · cumprimento da Lei dos 60 dias'},
+{id:'aud',n:'Auditoria, logística e jurimetria',s:'Governança',e:'C',p:'hem',t:'Governança financeira e prevenção da judicialização.',d:'Contratos, faturamento e estoques sem verificação contínua.',f:['Auditoria automática de contratos de OSS','Detecção de anomalias no faturamento de AIH','Predição de estoques com ordens de compra sugeridas','Painel de risco judicial por demanda, prescritor e histórico'],ia:'Detecta procedimentos incompatíveis e frequências atípicas e estima o risco de judicialização.',k:'Glosas · anomalias tratadas · ruptura'},
+{id:'hemo',n:'Rede Transfusional',s:'RRTGES',e:'C',p:'hem',t:'Rede transfusional conectada e estoque seguro.',d:'Estoques fragmentados, validade curta e comunicação lenta entre hemocentros, hospitais e agências.',f:['Ciclo veia a veia: doação, produção, fracionamento, transfusão e descarte','Doador e receptor 360: fenotipagem, inaptidões e reações','Estoque em tempo real por hemocomponente, tipo e validade','Regulação em rede e remanejamento emergencial','Hemovigilância e campanhas segmentadas'],ia:'Projeta consumo, validade e entradas por hemocomponente e recomenda remanejamento ou campanha.',k:'Cobertura de estoque · perdas por validade · tempo de atendimento · reações notificadas'},
+{id:'hosp',n:'Gestão hospitalar do judicializado',s:'Em P&D',e:'C',p:'he',pd:1,t:'Do mandado à alta no mesmo registro.',d:'Ordens judiciais de internação e procedimento chegam sem vínculo com a operação hospitalar.',f:['Mandado ligado à internação, procedimento e OPME','Prazos judiciais na rotina assistencial','Desfecho e custo por caso'],ia:'Prioriza o cumprimento por risco clínico e prazo.',k:'Cumprimento no prazo · custo por caso'},
+{id:'home',n:'Home Care Judicial',s:'Atenção domiciliar',e:'C',p:'hemo',t:'Assistência domiciliar com eficácia jurídica.',d:'Home care determinado judicialmente sem controle de equipe, insumos e evolução.',f:['Gestão de equipes e rotas em tempo real','Controle de insumos e equipamentos','Relatórios de evolução clínica e eficácia jurídica'],ia:'Otimiza rotas e sinaliza pacientes com piora.',k:'Visitas realizadas · insumos por paciente · reinternação'},
+{id:'reg',n:'Regulação e Acesso',s:'RRGA',e:'D',p:'hem',t:'Fila transparente, prioridade assistida e capacidade visível.',d:'Filas paralelas, critérios pouco claros, pedidos incompletos e vagas ociosas.',f:['Fila eletrônica única por serviço, especialidade e urgência','Triagem por protocolos clínicos, sociais e legais','Agenda inteligente de salas, profissionais e equipamentos','Ciclo fechado: convocação, confirmação, remanejamento e TFD'],ia:'Estima o risco de ausência e recomenda convocar o próximo elegível, sem alterar os critérios regulatórios.',k:'Espera P50/P90 · absenteísmo · ocupação · contrarreferência'},
+{id:'care',n:'Coordenação longitudinal do cuidado',s:'RCLC',e:'D',p:'hemo',t:'Do hospital ao domicílio sem perder o paciente.',d:'Altas sem seguimento, reinternações evitáveis e falta de visão longitudinal.',f:['Linha do tempo 360 do paciente','Plano de cuidado com metas, responsáveis e retornos','Estratificação de risco clínico e social','Transição segura: alta, contrarreferência e conciliação'],ia:'Combina faltas, exames e histórico para indicar risco de descompensação e acionar a equipe.',k:'Seguimento pós-alta · reinternação · abandono'},
+{id:'aps',n:'Atenção primária preditiva',s:'APS',e:'D',p:'em',t:'Antecipar antes que o paciente precise de urgência.',d:'Crônicos de alto risco descompensam antes de serem vistos.',f:['Triagem e estratificação de risco automática','Alertas clínicos e agendamento inteligente','Mapa de calor epidemiológico por território','Predição de surtos sazonais por microrregião'],ia:'Gera escore de risco individual e prioriza visitas e retornos.',k:'Internações evitáveis · cobertura de crônicos'},
+{id:'portal',n:'Portal do paciente',s:'RCRC',e:'D',p:'hemo',t:'Uma porta digital simples para o cidadão.',d:'Canais fragmentados e linguagem difícil geram repetição e insegurança.',f:['Acompanhamento de processos, exames, consultas e entregas','Atendimento omnicanal: WhatsApp, SMS, e-mail, app e web','Notificações e lembretes contextuais','Ouvidoria e protocolos com prazo','Assistente virtual com transbordo humano'],ia:'Interpreta a solicitação, identifica tema e urgência e encaminha ao setor certo, mantendo o histórico.',k:'Autossolução · tempo de resposta · satisfação'},
+{id:'data',n:'Data',s:'RIDII',e:'E',p:'hemoj',t:'A inteligência central que conecta dados, sistemas e cidadãos.',d:'Sistemas isolados e cadastros duplicados impedem uma visão confiável.',f:['Interoperabilidade e APIs, com integração à RNDS/SUS','Identidade única: matching e desduplicação','Lakehouse governado: catálogo, linhagem, consentimento LGPD e anonimização','Analytics: salas de situação, séries temporais e território'],ia:'Sugere correspondências cadastrais prováveis e sinaliza divergências para validação humana.',k:'Cobertura de integração · completude · duplicidade · latência'},
+{id:'pred',n:'Inteligência preditiva',s:'Jurimetria',e:'E',p:'hemoj',t:'Tendência, risco e pressão orçamentária.',d:'Planejamento sem previsão de demanda nem de custo judicial.',f:['Tendência de demanda por tecnologia e território','Estimativa de decisões judiciais e custos futuros','Dashboards de indicadores para gestores e controle'],ia:'Modelos preditivos e NLP treinados sobre a base judicial e regulatória, apresentados como estimativa, não como garantia.',k:'Erro de previsão · antecedência do alerta'},
+{id:'sala',n:'Sala de situação',s:'Em P&D',e:'E',p:'hem',pd:1,t:'Um painel para decidir.',d:'A direção não vê, num só lugar, demandas, leitos, estoques e custos.',f:['Demandas judiciais, alto custo, leitos e estoques','Microdados com controle de acesso','Alertas de gargalo'],ia:'Destaca o que mudou e o que exige decisão.',k:'Tempo até a decisão'},
+{id:'vig',n:'Vigilância',s:'RVPR',e:'E',p:'em',t:'Risco antecipado e resposta coordenada no território.',d:'Notificações tardias e dados incompletos atrasam a resposta.',f:['Notificação automática, mapa de calor e tendências','Prevenção: cobertura vacinal e busca ativa','Resposta a incidentes com alertas geolocalizados','Saúde ambiental e laboral'],ia:'Cruza notificações, sintomas, clima e localização para detectar aumento atípico de risco.',k:'Oportunidade da notificação · tempo alerta-ação'},
+{id:'fed',n:'Colaboração federativa',s:'Rede',e:'E',p:'em',t:'Cooperação entre municípios, estados e União.',d:'Cada ente decide com o próprio dado, sem comparar práticas.',f:['Compartilhamento de dados e boas práticas','Apoio a municípios sem estrutura de dados','Transparência para TCE, CGE e sociedade'],ia:'Compara indicadores entre entes e aponta práticas de melhor resultado.',k:'Entes conectados · indicadores compartilhados'}
+];
+const FN=s=>'Innova.IA '+s.n;
+const SM=Object.fromEntries(S.map(s=>[s.id,s]));
+
+const PC=[
+{k:1,t:'Parceira estratégica',n:'PRODABEL',d:'A InnovaIA é parceira estratégica da Prodabel, empresa de informática de Belo Horizonte.'},
+{k:1,t:'Parcerias e pilotos via Ray.IA',n:'TELEBRAS',d:'A InnovaIA constrói parcerias e pilotos pela Telebras, por meio da Ray.IA.'},
+{t:'Parceria',n:'Ray.IA',d:'Parceira estratégica: a InnovaIA vende os produtos da Ray.IA, desenvolve contratos e evolui seus artefatos.'},
+{t:'Parceria',n:'Biotech',d:'Parceria empresarial, também nas captações.'},
+{t:'Parceria',n:'MOSO · Hospital das Clínicas',d:'Parceria com o MOSO, no Hospital das Clínicas.'},
+{t:'Parceria',n:'FDTE',d:'Parceria com a Fundação para o Desenvolvimento Tecnológico da Engenharia.'},
+{t:'Parceria em projetos',n:'ECO.IA',d:'Parceira nos projetos HemoDigital e HemoFluxo.'}];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('pc').innerHTML=PC.map(p=>`<article${p.k?' class="k"':''}><em>${esc(p.t)}</em><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p></article>`).join('');
+
+const sh=document.getElementById('sh'),dr=document.getElementById('dr'),drB=document.getElementById('drB');
+function openSol(id){const s=SM[id];if(!s)return;
+drB.innerHTML=`<span class="sg">${esc(EIXO[s.e][0])} · ${esc(s.s)}</span><h3 id="drT">${esc(FN(s))}</h3><div class="pby">powered by Ray.ia</div><p style="margin-top:10px">${esc(s.t)}</p>
+<div class="pb">${[...s.p].map(c=>`<span>${esc(PUB[c])}</span>`).join('')}</div>
+<h4>Desafio</h4><p>${esc(s.d)}</p><h4>Capacidades</h4><ul>${s.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+<h4>Como a IA atua</h4><p>${esc(s.ia)}</p><h4>Indicadores</h4><p>${esc(s.k)}</p>
+<p class="ref">IA como apoio à decisão, com supervisão humana, rastreabilidade e LGPD.</p>`;
+dr.classList.add('on');sh.classList.add('on');dr.setAttribute('aria-hidden','false');document.getElementById('drX').focus();}
+function closeDr(){dr.classList.remove('on');sh.classList.remove('on');dr.setAttribute('aria-hidden','true');}
+document.getElementById('drX').addEventListener('click',closeDr);sh.addEventListener('click',closeDr);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDr();});
+
+let fp='all';const fP=document.getElementById('fP'),q=document.getElementById('q'),lanes=document.getElementById('lanes');
+fP.insertAdjacentHTML('beforeend',[['all','Todos'],...Object.entries(PUB)].map(([k,v])=>`<button class="chip" data-p="${k}" aria-pressed="${k==='all'}">${v}</button>`).join(''));
+lanes.innerHTML=Object.entries(EIXO).map(([k,[n,t]])=>`<div class="lane"><h3>${n}</h3><p>${t}</p>${S.filter(s=>s.e===k).map(s=>`<button class="card" data-id="${s.id}"><b>${esc(FN(s))}</b><small>${esc(s.t)}</small><span class="tg">${s.pd?'Em P&amp;D':'powered by Ray.ia'}</span></button>`).join('')}</div>`).join('');
+function filt(){const t=q.value.trim().toLowerCase();let c=0;
+for(const el of lanes.querySelectorAll('.card')){const s=SM[el.dataset.id];const hay=(s.n+' '+s.s+' '+s.t+' '+s.f.join(' ')).toLowerCase();
+const ok=(fp==='all'||s.p.includes(fp))&&(!t||hay.includes(t));el.classList.toggle('off',!ok);if(ok)c++;}
+document.getElementById('cnt').textContent=c+' de '+S.length+' produtos';}
+fP.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;fp=b.dataset.p;for(const x of fP.querySelectorAll('.chip'))x.setAttribute('aria-pressed',x===b);filt();});
+q.addEventListener('input',filt);lanes.addEventListener('click',e=>{const b=e.target.closest('.card');if(b)openSol(b.dataset.id);});filt();
+
+if(window.d3){
+const L=t=>({n:t[0],d:t[1]});const SO=id=>({n:SM[id].n,sol:id});
+const T={n:'InnovaIA',d:'Hub de engenharia, dados e inteligência artificial. Parceira estratégica da Ray.IA. innovaia.tech',c:[
+{n:'Produtos Innova.IA · powered by Ray.ia',d:'Todo o portfólio da Ray.IA, vendido e evoluído pela InnovaIA.',c:Object.entries(EIXO).map(([k,[n,t]])=>({n,d:t,c:S.filter(s=>s.e===k).map(s=>SO(s.id))}))},
+{n:'Parcerias estratégicas',d:'Relação com empresas públicas de tecnologia.',c:[['PRODABEL','A InnovaIA é parceira estratégica da Prodabel.'],['TELEBRAS','Parcerias e pilotos construídos pela Telebras, por meio da Ray.IA.']].map(L)},
+{n:'Parcerias',d:'Parceiros empresariais, hospitalares e científicos.',c:[['Ray.IA','Parceira estratégica: produtos, contratos e artefatos.'],['Biotech','Parceria empresarial.'],['MOSO · Hospital das Clínicas','Parceria com o MOSO, no Hospital das Clínicas.'],['FDTE','Fundação para o Desenvolvimento Tecnológico da Engenharia.']].map(L)},
+{n:'Captações',d:'As linhas de captação da Ray.IA, com as empresas parceiras.',c:[
+ {n:'Editais públicos',d:'CPSI, InovaSUS Digital, Finep e CNPq, projetos com ICT.',c:[['CPSI (LC 182/2021)',''],['InovaSUS Digital',''],['Finep e CNPq',''],['Projetos com ICT','']].map(L)},
+ {n:'Crédito não reembolsável',d:'Finep subvenção, FAPESP PIPE, FAPEMIG, Embrapii, BASA/SUDAM.',c:[['Finep subvenção',''],['FAPESP PIPE',''],['FAPEMIG',''],['Embrapii',''],['BASA / SUDAM','Em tratativa.']].map(L)},
+ {n:'Empresas parceiras',d:'Empresas que entram nas captações com a InnovaIA.',c:[['Ray.IA',''],['Biotech','']].map(L)}]},
+{n:'Projetos',d:'Hemoterapia digital em parceria com a ECO.IA.',c:[['HemoDigital','Em parceria com a ECO.IA. Digitaliza a gestão hemoterápica, do doador ao estoque.'],['HemoFluxo','Em parceria com a ECO.IA. Rastreia e otimiza a logística de hemocomponentes.']].map(L)},
+{n:'innovaia.tech',d:'Site institucional da InnovaIA.',url:'https://innovaia.tech'}]};
+
+const COL=['#009ACD','#F4F7FA','#5cc8ec','#A3ADB8','#33b5e0','#d6dde4'];
+const svg=d3.select('#mm'),g=svg.append('g'),info=document.getElementById('mmInfo');
+const zoom=d3.zoom().scaleExtent([.25,2.5]).on('zoom',e=>g.attr('transform',e.transform));svg.call(zoom).on('dblclick.zoom',null);
+const root=d3.hierarchy(T,d=>d.c);
+root.descendants().forEach((d,i)=>{d.uid=i;let a=d;while(a.depth>1)a=a.parent;d.col=d.depth===0?'#009ACD':COL[root.children.indexOf(a)%COL.length];d._c=d.children;if(d.depth>=1)d.children=null;});
+const tree=d3.tree().nodeSize([28,250]);
+function draw(fit){tree(root);const ns=root.descendants(),ls=root.links();
+const leaves=ns.filter(d=>!d.children).length;document.getElementById('mm').style.height=Math.max(480,Math.min(900,leaves*26+80))+'px';
+g.selectAll('path.lk').data(ls,d=>d.target.uid).join('path').attr('class','lk').attr('stroke',d=>d.target.col)
+.attr('d',d3.linkHorizontal().x(d=>d.y).y(d=>d.x));
+const nd=g.selectAll('g.n').data(ns,d=>d.uid).join(en=>{const a=en.append('g').attr('class','n');a.append('circle');a.append('text');return a;});
+nd.attr('transform',d=>`translate(${d.y},${d.x})`).raise();
+nd.select('circle').attr('r',d=>d.depth===0?12:d.depth===1?8:5.5).attr('fill',d=>d._c&&!d.children?d.col:d.depth===0?'#009ACD':d.children?'#080d14':d.col).attr('stroke',d=>d.col);
+nd.select('text').attr('class',d=>'t'+Math.min(d.depth,2)).attr('dy','.34em').attr('x',d=>d.children?-14:12).attr('text-anchor',d=>d.children?'end':'start')
+.text(d=>d.data.n+(d._c&&!d.children&&d.depth>0?'  +':'')+(d.data.url?'  ↗':''));
+nd.on('click',(e,d)=>{if(d.data.sol){openSol(d.data.sol);return;}
+if(d._c){d.children=d.children?null:d._c;}
+info.textContent='';const b=document.createElement('b');b.textContent=d.data.n+'. ';info.append(b,document.createTextNode(d.data.d||''));
+if(d.data.url){const a=document.createElement('a');a.href=d.data.url;a.textContent=' Abrir innovaia.tech';a.style.color='#009ACD';info.append(a);}
+draw(true);});
+if(fit)requestAnimationFrame(fitV);}
+function fitV(){const b=g.node().getBBox(),el=document.getElementById('mm'),W=el.clientWidth,H=el.clientHeight;if(!b.width)return;
+const k=Math.min(1.05,(W-40)/b.width,(H-30)/b.height);svg.transition().duration(450).call(zoom.transform,d3.zoomIdentity.translate((W-b.width*k)/2-b.x*k,(H-b.height*k)/2-b.y*k).scale(k));}
+document.getElementById('bExp').onclick=()=>{root.descendants().forEach(d=>{if(d._c)d.children=d._c;});draw(true);};
+document.getElementById('bCol').onclick=()=>{root.descendants().forEach(d=>{if(d.depth>=1)d.children=null;});draw(true);};
+document.getElementById('bFit').onclick=fitV;
+root.children.forEach(d=>{d.children=d._c;});
+draw(true);
+const ro=new ResizeObserver(()=>fitV());ro.observe(document.getElementById('mm'));
+}
+}
+</script>
+</body>
+</html>
